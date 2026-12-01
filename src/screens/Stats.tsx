@@ -136,7 +136,7 @@ export function StatsScreen() {
     );
   }
 
-  const total = h.wins[1] + h.wins[2] + h.draws + h.bothFailed;
+  const total = h.wins[1] + h.wins[2] + h.draws;
   const modeGames = mode === 'solo' ? soloPlayed : byMode[mode][1].played;
   const rows = mode === 'solo' ? soloRows(soloA, soloB) : battleRows(byMode[mode]);
   const dist: Record<Slot, PlayerStats> = mode === 'solo' ? { 1: soloAsPlayer(soloA), 2: soloAsPlayer(soloB) } : byMode[mode];
@@ -156,12 +156,11 @@ export function StatsScreen() {
           </div>
           <div className="h2h-bar" aria-hidden="true">
             <span className="p1" style={{ flex: h.wins[1] || 0.0001 }} />
-            <span className="draw" style={{ flex: h.draws + h.bothFailed || 0.0001 }} />
+            <span className="draw" style={{ flex: h.draws || 0.0001 }} />
             <span className="p2" style={{ flex: h.wins[2] || 0.0001 }} />
           </div>
           <p className="muted small center-text">
             {total} game{total === 1 ? '' : 's'}
-            {h.bothFailed ? ` · the word won ${h.bothFailed}` : ''}
             {h.winStreak.slot && h.winStreak.length > 1 ? ` · ${names[h.winStreak.slot]} has won ${h.winStreak.length} in a row 🔥` : ''}
           </p>
           <div className="mode-split">

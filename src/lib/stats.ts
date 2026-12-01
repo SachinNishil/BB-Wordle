@@ -86,8 +86,8 @@ export interface ModeRecord {
 
 export interface HeadToHead {
   wins: Record<Slot, number>;
+  /** Games nobody won: a tie on guesses, or both players failed. wins[1] + wins[2] + draws = games played. */
   draws: number;
-  bothFailed: number;
   winStreak: { slot: Slot | null; length: number }; // current run of wins by one player
   byMode: Record<GameMode, ModeRecord>;
 }
@@ -98,11 +98,9 @@ export const classicGames = (games: HistoryGame[]) => games.filter((g) => (g.mod
 export function headToHead(games: HistoryGame[]): HeadToHead {
   const wins: Record<Slot, number> = { 1: 0, 2: 0 };
   let draws = 0;
-  let bothFailed = 0;
   for (const g of games) {
     if (g.winner) wins[g.winner]++;
-    else if (g.result === 'draw') draws++;
-    else bothFailed++;
+    else draws++;
   }
   const newest = byOldest(games).reverse();
   let streakSlot: Slot | null = null;
@@ -122,7 +120,7 @@ export function headToHead(games: HistoryGame[]): HeadToHead {
       draws: gs.filter((g) => !g.winner).length,
     };
   }
-  return { wins, draws, bothFailed, winStreak: { slot: streakSlot, length }, byMode };
+  return { wins, draws, winStreak: { slot: streakSlot, length }, byMode };
 }
 
 // ---------------------------------------------------------------- difficulty

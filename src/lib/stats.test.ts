@@ -68,8 +68,9 @@ describe('playerStats', () => {
 it('headToHead', () => {
   const h = headToHead(games);
   expect(h.wins).toEqual({ 1: 2, 2: 1 });
-  expect(h.draws).toBe(1);
-  expect(h.bothFailed).toBe(1);
+  // a tie (game 2) and a both-failed (game 4) are both draws: nobody won
+  expect(h.draws).toBe(2);
+  expect(h.wins[1] + h.wins[2] + h.draws).toBe(games.length);
   expect(h.winStreak).toEqual({ slot: 1, length: 1 });
 });
 
